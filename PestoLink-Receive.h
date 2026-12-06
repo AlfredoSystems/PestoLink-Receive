@@ -3,8 +3,11 @@
 #include "Arduino.h"
 #include <inttypes.h>
 #include <ArduinoBLE.h>
-#if __has_include("esp32-hal-bt-mem.h")
-#include "esp32-hal-bt-mem.h"
+// Tell the ESP32 core to keep BLE controller memory instead of releasing it at boot.
+#if __has_include("esp32-hal-alloc-ble-mem.h")
+#include "esp32-hal-alloc-ble-mem.h" // arduino-esp32 core 4.x
+#elif __has_include("esp32-hal-bt-mem.h")
+#include "esp32-hal-bt-mem.h" // arduino-esp32 core 3.x
 #endif
 #include "Keys.h"
 
